@@ -6,7 +6,7 @@
     <atom:link href="https://fibich.app/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Development notes and release updates for Fibich, a native macOS music player for local libraries.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 02 Oct 2026 00:00:00 +0200</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0100</lastBuildDate>
     <ttl>1440</ttl>
     <image>
       <url>https://fibich.app/assets/fibich_appMock.png</url>
@@ -14,6 +14,14 @@
       <link>https://fibich.app/blog/</link>
     </image>
 
+    <item>
+      <title>One Giant FLAC, Twelve Tracks: Why CUE Sheets Still Matter in 2026</title>
+      <link>https://fibich.app/blog/one-giant-flac-twelve-tracks/</link>
+      <guid isPermaLink="true">https://fibich.app/blog/one-giant-flac-twelve-tracks/</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Antonin Charvat</dc:creator>
+      <description>What CUE sheets do, how they divide one album-length recording into tracks, and how to keep CUE albums working.</description>
+    </item>
     <item>
       <title>Fibich Is Here: A Native macOS Music Player for Your Library</title>
       <link>https://fibich.app/blog/fibich-is-here/</link>

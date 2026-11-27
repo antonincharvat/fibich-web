@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>One Giant FLAC, Twelve Tracks: Why CUE Sheets Still Matter in 2026 - Fibich</title>
+    <meta
+      name="description"
+      content="What CUE sheets do, how they divide one album-length FLAC into tracks, what INDEX 00 and INDEX 01 mean, and how to keep CUE albums working."
+    >
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f7f8f5">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link
+      rel="canonical"
+      href="https://fibich.app/blog/one-giant-flac-twelve-tracks/"
+    >
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Fibich Blog RSS Feed"
+      href="https://fibich.app/rss.xml"
+    >
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Fibich">
+    <meta property="og:title" content="One Giant FLAC, Twelve Tracks: Why CUE Sheets Still Matter in 2026">
+    <meta
+      property="og:description"
+      content="A practical guide to the tiny text file that turns one album-length recording into a proper track list."
+    >
+    <meta
+      property="og:url"
+      content="https://fibich.app/blog/one-giant-flac-twelve-tracks/"
+    >
+    <meta property="og:image" content="https://fibich.app/assets/cue-sheet-tracks-hero.png">
+    <meta property="og:image:width" content="1536">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:alt" content="One continuous audio waveform divided into twelve album tracks by a CUE sheet">
+    <meta property="article:published_time" content="2026-11-27">
+    <meta property="article:author" content="Antonin Charvat">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="One Giant FLAC, Twelve Tracks: Why CUE Sheets Still Matter in 2026">
+    <meta
+      name="twitter:description"
+      content="A practical guide to the tiny text file that turns one album-length recording into a proper track list."
+    >
+    <meta
+      name="twitter:image"
+      content="https://fibich.app/assets/cue-sheet-tracks-hero.png"
+    >
+    <meta name="twitter:image:alt" content="One continuous audio waveform divided into twelve album tracks by a CUE sheet">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "One Giant FLAC, Twelve Tracks: Why CUE Sheets Still Matter in 2026",
+        "datePublished": "2026-11-27",
+        "url": "https://fibich.app/blog/one-giant-flac-twelve-tracks/",
+        "description": "What CUE sheets do, how they divide one album-length FLAC into tracks, what INDEX 00 and INDEX 01 mean, and how to keep CUE albums working.",
+        "image": "https://fibich.app/assets/cue-sheet-tracks-hero.png",
+        "author": {
+          "@type": "Person",
+          "name": "Antonin Charvat",
+          "url": "https://www.linkedin.com/in/antonincharvat/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Antonin Charvat",
+          "url": "https://www.linkedin.com/in/antonincharvat/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f8f5;
+        --ink: #1c2026;
+        --muted: #667078;
+        --line: #dde2e0;
+        --surface: #ffffff;
+        --accent: #d95c3b;
+        --accent-2: #2f8c84;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(180deg, rgba(47, 140, 132, 0.11), transparent 270px),
+          var(--bg);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        width: min(1080px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 10px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.35rem;
+        font-weight: 850;
+        letter-spacing: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 0.93rem;
+        font-weight: 650;
+      }
+
+      .nav-links a[aria-current="page"] {
+        color: var(--ink);
+      }
+
+      .article-shell {
+        width: min(900px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 58px 0 86px;
+      }
+
+      .eyebrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin: 0 0 16px;
+        color: var(--accent-2);
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      h1 {
+        max-width: 820px;
+        margin: 0;
+        font-size: clamp(3rem, 7vw, 5.8rem);
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      .intro {
+        max-width: 740px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(1.06rem, 2vw, 1.22rem);
+        line-height: 1.65;
+      }
+
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+
+      .article-meta strong {
+        color: var(--ink);
+        font-weight: 850;
+      }
+
+      .article-meta .read-time {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .article-meta .read-time::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--accent-2);
+      }
+
+      .article-body {
+        max-width: 740px;
+        margin-top: 46px;
+      }
+
+      .article-image {
+        width: min(740px, 100%);
+        margin: 38px 0 0;
+      }
+
+      .article-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid rgba(28, 32, 38, 0.12);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 18px 48px rgba(28, 32, 38, 0.1);
+      }
+
+      .article-body p {
+        margin: 0 0 22px;
+        color: var(--ink);
+        font-size: 1.08rem;
+        line-height: 1.78;
+      }
+
+      .article-body p:first-child {
+        font-size: 1.18rem;
+        line-height: 1.72;
+      }
+
+      .article-body h2 {
+        margin: 44px 0 14px;
+        color: var(--ink);
+        font-size: clamp(1.6rem, 4vw, 2.25rem);
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      .article-body h3 {
+        margin: 30px 0 10px;
+        color: var(--ink);
+        font-size: 1.22rem;
+        line-height: 1.3;
+        letter-spacing: 0;
+      }
+
+      .article-body ul {
+        margin: -4px 0 28px;
+        padding-left: 1.2rem;
+      }
+
+      .article-body li {
+        margin: 0 0 10px;
+        color: var(--ink);
+        font-size: 1.05rem;
+        line-height: 1.68;
+      }
+
+      .article-body pre {
+        margin: 6px 0 28px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+        background: #20262b;
+        color: #f7f8f5;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      .article-body code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      .article-body a {
+        color: var(--accent);
+        font-weight: 750;
+        text-decoration: underline;
+        text-decoration-color: rgba(217, 92, 59, 0.45);
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+      }
+
+      .article-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 22px;
+        max-width: 740px;
+        margin-top: 44px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 22px;
+        background: rgba(255, 255, 255, 0.74);
+        box-shadow: 0 16px 40px rgba(28, 32, 38, 0.08);
+      }
+
+      .article-cta p {
+        max-width: 460px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .article-cta a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        border-radius: 8px;
+        padding: 0 16px;
+        background: var(--ink);
+        color: var(--surface);
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .article-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 22px;
+        margin-top: 54px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .article-footer a,
+      .back-link {
+        text-decoration: underline;
+        text-decoration-color: rgba(102, 112, 120, 0.45);
+        text-underline-offset: 3px;
+      }
+
+      .back-link {
+        display: inline-flex;
+        margin-top: 18px;
+        color: var(--accent);
+        font-size: 0.92rem;
+        font-weight: 750;
+        text-decoration-color: rgba(217, 92, 59, 0.55);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+
+      @media (max-width: 760px) {
+        .nav {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 12px 16px;
+          font-size: 0.88rem;
+        }
+
+        .article-shell {
+          padding-top: 42px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="nav" aria-label="Article navigation">
+        <a class="brand" href="/">Fibich</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/#features">Features</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/#newsletter">Updates</a>
+          <span id="email">Contact</span>
+        </div>
+      </nav>
+
+      <article class="article-shell">
+        <header>
+          <p class="eyebrow">
+            <time datetime="2026-11-27">November 27, 2026</time>
+            <span>Guides</span>
+          </p>
+          <h1>One Giant FLAC, Twelve Tracks: Why CUE Sheets Still Matter in 2026</h1>
+          <p class="intro">
+            You downloaded one pristine FLAC file. The album has twelve songs. Your music
+            player sees only one. That tiny .cue file is what puts the album back together.
+          </p>
+          <p class="article-meta">
+            <span><strong>By Antonin Charvat</strong>, creator of Fibich</span>
+            <span class="read-time">4 min read</span>
+          </p>
+        </header>
+
+        <figure class="article-image">
+          <img
+            src="/assets/cue-sheet-tracks-hero.png"
+            alt="One continuous audio waveform divided into twelve album tracks by a CUE sheet"
+            width="1536"
+            height="1024"
+            loading="lazy"
+          >
+        </figure>
+
+        <div class="article-body">
+          <p>
+            Open a folder from a carefully ripped CD collection and you may find an odd
+            pair: one large FLAC file and one much smaller file ending in .cue. The FLAC
+            contains the sound. The CUE sheet describes the album inside it.
+          </p>
+          <p>
+            Without the CUE sheet, a player sees a 52-minute recording with no useful
+            track boundaries. With it, the same file becomes an album with titles,
+            performers, track numbers, and exact starting points. No audio is split or
+            copied. The CUE sheet is a map laid over the recording.
+          </p>
+
+          <h2>What is a CUE sheet?</h2>
+          <p>
+            A CUE sheet is a plain-text description of a disc or recording. The format
+            was designed around optical media, but music collectors still use it to
+            describe album images stored as FLAC, WAV, or another audio format. The
+            <a href="https://www.gnu.org/software/ccd2cue/manual/html_node/CUE-sheet-format.html"
+              target="_blank" rel="noopener noreferrer">GNU CUE format reference</a>
+            defines commands such as <code>FILE</code>, <code>TRACK</code>, and
+            <code>INDEX</code>. The UK National Archives also records CUE as a
+            <a href="https://pronom.nationalarchives.gov.uk/fmt/1069"
+              target="_blank" rel="noopener noreferrer">plain-text structured format</a>.
+          </p>
+          <p>
+            A small example looks like this:
+          </p>
+          <pre><code>PERFORMER "The Example Quartet"
+TITLE "Night Recordings"
+FILE "Night Recordings.flac" WAVE
+  TRACK 01 AUDIO
+    TITLE "Arrival"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    TITLE "Streetlights"
+    INDEX 01 04:18:37</code></pre>
+          <p>
+            The <code>FILE</code> line points to the audio. Each <code>TRACK</code> block
+            describes one item in the album. <code>INDEX 01</code> gives that track's
+            real starting position in minutes, seconds, and CD frames. There are 75
+            frames in one second, so <code>04:18:37</code> means four minutes, eighteen
+            seconds, and just under half a second into the source file.
+          </p>
+
+          <h2>Why keep an album in one file?</h2>
+          <p>
+            A single album image can preserve the disc as one continuous recording. That
+            suits live albums, DJ mixes, opera, classical works, and records where one
+            track flows straight into the next. The track list stays separate, but the
+            underlying audio has no file boundary in the middle of a transition.
+          </p>
+          <p>
+            This is not automatically better than storing one FLAC per track. Separate
+            files are easier to move, sync, and play in software that ignores CUE sheets.
+            A single image is useful when preserving the original disc layout matters
+            more than maximum compatibility. Both approaches can contain the same
+            lossless audio.
+          </p>
+
+          <h2>The quiet detail called INDEX 00</h2>
+          <p>
+            Most listeners only need <code>INDEX 01</code>, which marks the start of a
+            track. Some discs also contain <code>INDEX 00</code>. It marks the start of a
+            track's pregap, the section before its main start point. On a CD player, this
+            can appear as a negative countdown before the next song.
+          </p>
+          <p>
+            Pregaps are not always silence. They can contain applause, room tone, spoken
+            introductions, or even hidden audio. A player that treats every boundary as
+            a simple cut can assign that material to the wrong track or skip it. This is
+            one reason CUE playback needs more care than reading a list of timestamps.
+          </p>
+
+          <h2>Why CUE albums break</h2>
+          <p>
+            The most common failure is also the simplest: the filename on the
+            <code>FILE</code> line no longer matches the audio file beside it. Renaming
+            either file can break the link. Character encodings can also cause trouble
+            in older sheets, especially when artist or track names use accented or
+            non-Latin characters.
+          </p>
+          <p>
+            Metadata presents another wrinkle. Album and track names may live in the CUE
+            sheet, inside the FLAC file, or in both. When they disagree, each player has
+            to decide which source wins. Software support varies too. One player may show
+            twelve tracks while another shows only the single underlying file.
+          </p>
+          <p>
+            Keep the .cue and its audio file in the same folder. If you rename the audio,
+            update the quoted filename after <code>FILE</code>. Save the sheet as UTF-8
+            when repairing text, and keep a backup before changing boundaries or tags.
+          </p>
+
+          <h2>How Fibich handles the pair</h2>
+          <p>
+            Fibich reads a CUE sheet and presents its entries as virtual tracks. You can
+            choose a movement or song from the album instead of scrubbing through one
+            long file. Playback starts at that track's index and respects its boundary,
+            while the library and playlist can show the track information from the sheet.
+          </p>
+          <p>
+            The source audio remains untouched. Fibich does not need to split the FLAC
+            or create twelve duplicate files. It uses the map already stored beside the
+            album and marks CUE-based entries so their origin remains visible.
+          </p>
+          <p>
+            That is the real value of CUE support in 2026. It is not nostalgia for an old
+            disc-burning format. It lets a modern player understand albums that were
+            archived as complete recordings, with their sequence and boundaries intact.
+          </p>
+        </div>
+
+        <section class="article-cta" aria-label="Get Fibich">
+          <p>Have an album stored as one FLAC and a CUE sheet? Fibich can turn it back into a track list.</p>
+          <a href="/checkout.html">Get Fibich</a>
+        </section>
+
+        <a class="back-link" href="/blog/">Back to all posts</a>
+
+        <footer class="article-footer">
+          <span>
+            (C) 2026
+            <a
+              href="https://www.linkedin.com/in/antonincharvat/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Antonin Charvat</a>
+          </span>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Notice</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <script>
+      const user = "antonincharvat";
+      const domain = "gmail";
+      const dotCom = ".com";
+      const address = `${user}@${domain}${dotCom}`;
+      const email = document.getElementById("email");
+      const link = document.createElement("a");
+
+      link.href = `mailto:${address}`;
+      link.textContent = "Contact";
+      email.replaceChildren(link);
+    </script>
+    <script data-goatcounter="https://fibich.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+  </body>
+</html>
