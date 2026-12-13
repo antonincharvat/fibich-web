@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to rip CDs to FLAC on a Mac in 2027 | Fibich</title>
+    <meta
+      name="description"
+      content="How to rip CDs to FLAC on a Mac with XLD, check the results, and organize your albums for offline listening in Fibich."
+    >
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f7f8f5">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link
+      rel="canonical"
+      href="https://fibich.app/blog/how-to-rip-cds-to-flac-on-mac/"
+    >
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Fibich Blog RSS Feed"
+      href="https://fibich.app/rss.xml"
+    >
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Fibich">
+    <meta property="og:title" content="CDs are back. How do you play them on a Mac in 2027?">
+    <meta
+      property="og:description"
+      content="How to rip CDs to FLAC on a Mac with XLD, check the results, and organize your albums for offline listening in Fibich."
+    >
+    <meta
+      property="og:url"
+      content="https://fibich.app/blog/how-to-rip-cds-to-flac-on-mac/"
+    >
+    <meta property="og:image" content="https://fibich.app/assets/fibich_artwork.png">
+    <meta property="og:image:width" content="1966">
+    <meta property="og:image:height" content="1300">
+    <meta property="og:image:alt" content="Fibich showing album artwork on a Mac">
+    <meta property="article:published_time" content="2026-12-13">
+    <meta property="article:author" content="Antonin Charvat">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CDs are back. How do you play them on a Mac in 2027?">
+    <meta
+      name="twitter:description"
+      content="How to rip CDs to FLAC on a Mac with XLD, check the results, and organize your albums for offline listening in Fibich."
+    >
+    <meta
+      name="twitter:image"
+      content="https://fibich.app/assets/fibich_artwork.png"
+    >
+    <meta name="twitter:image:alt" content="Fibich showing album artwork on a Mac">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "CDs are back. How do you play them on a Mac in 2027?",
+        "datePublished": "2026-12-13",
+        "url": "https://fibich.app/blog/how-to-rip-cds-to-flac-on-mac/",
+        "description": "How to rip CDs to FLAC on a Mac with XLD, check the results, and organize your albums for offline listening in Fibich.",
+        "image": "https://fibich.app/assets/fibich_artwork.png",
+        "author": {
+          "@type": "Person",
+          "name": "Antonin Charvat",
+          "url": "https://www.linkedin.com/in/antonincharvat/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Antonin Charvat",
+          "url": "https://www.linkedin.com/in/antonincharvat/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f8f5;
+        --ink: #1c2026;
+        --muted: #667078;
+        --line: #dde2e0;
+        --surface: #ffffff;
+        --accent: #d95c3b;
+        --accent-2: #2f8c84;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(180deg, rgba(47, 140, 132, 0.11), transparent 270px),
+          var(--bg);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        width: min(1080px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 10px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.35rem;
+        font-weight: 850;
+        letter-spacing: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 0.93rem;
+        font-weight: 650;
+      }
+
+      .nav-links a[aria-current="page"] {
+        color: var(--ink);
+      }
+
+      .article-shell {
+        width: min(900px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 58px 0 86px;
+      }
+
+      .eyebrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin: 0 0 16px;
+        color: var(--accent-2);
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      h1 {
+        max-width: 820px;
+        margin: 0;
+        font-size: clamp(3rem, 7vw, 5.8rem);
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      .intro {
+        max-width: 740px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(1.06rem, 2vw, 1.22rem);
+        line-height: 1.65;
+      }
+
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+
+      .article-meta strong {
+        color: var(--ink);
+        font-weight: 850;
+      }
+
+      .article-meta .read-time {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .article-meta .read-time::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--accent-2);
+      }
+
+      .article-body {
+        max-width: 740px;
+        margin-top: 46px;
+      }
+
+      .article-image {
+        width: min(740px, 100%);
+        margin: 32px 0;
+      }
+
+      .article-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid rgba(28, 32, 38, 0.12);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 18px 48px rgba(28, 32, 38, 0.1);
+      }
+
+      .article-body p {
+        margin: 0 0 22px;
+        color: var(--ink);
+        font-size: 1.08rem;
+        line-height: 1.78;
+      }
+
+      .article-body p:first-child {
+        font-size: 1.18rem;
+        line-height: 1.72;
+      }
+
+      .article-body h2 {
+        margin: 44px 0 14px;
+        color: var(--ink);
+        font-size: clamp(1.6rem, 4vw, 2.25rem);
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      .article-body ol {
+        margin: -4px 0 28px;
+        padding-left: 1.2rem;
+      }
+
+      .article-body li {
+        margin: 0 0 10px;
+        color: var(--ink);
+        font-size: 1.05rem;
+        line-height: 1.68;
+      }
+
+      .article-body a {
+        color: var(--accent);
+        font-weight: 750;
+        text-decoration: underline;
+        text-decoration-color: rgba(217, 92, 59, 0.45);
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+      }
+
+      .article-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 22px;
+        max-width: 740px;
+        margin-top: 44px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 22px;
+        background: rgba(255, 255, 255, 0.74);
+        box-shadow: 0 16px 40px rgba(28, 32, 38, 0.08);
+      }
+
+      .article-cta p {
+        max-width: 460px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .article-cta a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        border-radius: 8px;
+        padding: 0 16px;
+        background: var(--ink);
+        color: var(--surface);
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .article-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 22px;
+        margin-top: 54px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .article-footer a,
+      .back-link {
+        text-decoration: underline;
+        text-decoration-color: rgba(102, 112, 120, 0.45);
+        text-underline-offset: 3px;
+      }
+
+      .back-link {
+        display: inline-flex;
+        margin-top: 18px;
+        color: var(--accent);
+        font-size: 0.92rem;
+        font-weight: 750;
+        text-decoration-color: rgba(217, 92, 59, 0.55);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+
+      @media (max-width: 760px) {
+        .nav {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 12px 16px;
+          font-size: 0.88rem;
+        }
+
+        .article-shell {
+          padding-top: 42px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="nav" aria-label="Article navigation">
+        <a class="brand" href="/">Fibich</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/#features">Features</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/#newsletter">Updates</a>
+          <span id="email">Contact</span>
+        </div>
+      </nav>
+
+      <article class="article-shell">
+        <header>
+          <p class="eyebrow">
+            <time datetime="2026-12-13">December 13, 2026</time>
+            <span>Guides</span>
+          </p>
+          <h1>CDs are back. How do you play them on a Mac in 2027?</h1>
+          <p class="intro">
+            Roughly half of Gen Z and millennial CD buyers don't own a CD player.
+            If you're one of them, a borrowed USB CD drive is enough to get started.
+            Once you've copied the music to your Mac, you can give the drive back.
+          </p>
+          <p class="article-meta">
+            <span><strong>By Antonin Charvat</strong>, creator of Fibich</span>
+            <span class="read-time">4 min read</span>
+          </p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Say you buy the Japanese edition of an album for a bonus track.
+            When you get home, you find that your streaming service only has
+            the standard edition. The one song you wanted to hear is sitting
+            on your desk, and your Mac has nowhere to put the disc.
+          </p>
+          <p>
+            According to
+            <a href="https://luminatedata.com/blog/luminate-to-track-smart-media-album-sales-in-connect/">Luminate</a>,
+            US shoppers bought 16.3 million CDs in the first half of 2026,
+            up 16% from the same period in 2025. K-pop releases drove much of
+            that growth. Even excluding K-pop, CD sales rose 6.7%.
+          </p>
+          <p>
+            It's easy to see why someone might buy a CD without owning a player.
+            You might want the photos in the booklet or a particular pressing
+            of a favorite album. To hear the music, you can use the Mac
+            you already have.
+          </p>
+
+          <h2>What you need to play a CD on a Mac</h2>
+          <p>
+            If your Mac doesn't have a built-in optical drive, connect a USB CD
+            or DVD drive that can read audio CDs. Insert the disc and open the
+            Music app. If you just want to listen, click No when Music asks
+            whether to import the CD. Select the disc in the sidebar and
+            double-click a track.
+          </p>
+          <p>
+            To listen without the drive, you'll need to copy the audio to your
+            Mac. That's what people mean by ripping a CD. For a lossless copy
+            in the Music app, click
+            <a href="https://support.apple.com/guide/music/mus2935/mac">Import CD</a>
+            and choose Apple Lossless Encoder. If you prefer FLAC, I recommend
+            X Lossless Decoder, better known as XLD.
+          </p>
+
+          <h2>How to rip CDs to FLAC on a Mac</h2>
+          <p>
+            Start with an album you know well. It's easier to spot a missing
+            song or a title in the wrong place when you know what comes next.
+          </p>
+          <ol>
+            <li>
+              Download <a href="https://tmkk.undo.jp/xld/index_e.html">XLD for Mac</a>
+              from the developer's site. In XLD's preferences, open the General
+              tab and set the output format to FLAC.
+            </li>
+            <li>
+              Create a folder for the album inside your Mac's Music folder.
+              Choose that folder as the output directory in XLD.
+            </li>
+            <li>
+              With the disc in the drive, choose File &gt; Open Audio CD in XLD
+              and select the disc.
+            </li>
+            <li>
+              Compare the track list in XLD with the back of the CD case.
+              If XLD found the standard edition online, you may need to enter
+              the bonus track's title yourself.
+            </li>
+            <li>
+              Select the tracks you want and choose to save each as a separate
+              file. Click Extract. When XLD finishes, check the log for read
+              errors before you put the disc away.
+            </li>
+          </ol>
+          <p>
+            If XLD reports a read error, clean the disc and try ripping the
+            affected track again.
+          </p>
+          <p>
+            You may also see an AccurateRip result in the log. A match means
+            your copy agrees with copies other listeners have made. If your
+            pressing isn't in the database, AccurateRip can't verify it.
+            That alone doesn't mean anything went wrong.
+          </p>
+
+          <h2>Why keep the FLAC files?</h2>
+          <p>
+            FLAC preserves the original CD audio. If you want smaller files for
+            your phone later, you can convert a copy to AAC and keep the FLAC
+            files on your Mac. If you already have an Apple Lossless copy,
+            it preserves the same audio. You can play it in Fibich without
+            ripping the disc again.
+          </p>
+          <p>
+            For a closer look at FLAC and Apple Lossless, see
+            <a href="/blog/best-lossless-audio-formats-2026/">my guide to lossless audio formats</a>.
+            If you prefer to save a whole concert as one long recording,
+            <a href="/blog/one-giant-flac-twelve-tracks/">a CUE sheet</a> can
+            mark the start of each song so you can skip straight to the encore.
+          </p>
+
+          <h2>How to tell two editions of an album apart</h2>
+          <p>
+            A folder called "Japanese edition" helps you find the right copy
+            in Finder. In a playlist, though, both editions may show up under
+            the same album title.
+          </p>
+          <p>
+            Add the album folder to your <a href="/#features">Fibich</a>
+            library. Select all the tracks from that disc and add "Japanese
+            edition" to the album title in the metadata editor. If you own
+            several Japanese pressings, include the catalog number printed
+            on the spine of the case. You can save the matching cover art
+            in each edition's folder, too.
+          </p>
+          <figure class="article-image">
+            <img
+              src="/assets/fibich_artwork.png"
+              alt="Fibich showing album artwork on a Mac"
+              width="1966"
+              height="1300"
+              loading="lazy"
+            >
+          </figure>
+          <p>
+            Back up the album folder to another drive, then put the CD back
+            in its case. You can now search for that bonus track in Fibich
+            and play it offline whenever you like.
+          </p>
+        </div>
+
+        <section class="article-cta" aria-label="Get Fibich">
+          <p>Play your FLAC and Apple Lossless albums on your Mac with Fibich.</p>
+          <a href="/checkout.html">Get Fibich</a>
+        </section>
+
+        <a class="back-link" href="/blog/">Back to all posts</a>
+
+        <footer class="article-footer">
+          <span>
+            (C) 2026
+            <a
+              href="https://www.linkedin.com/in/antonincharvat/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Antonin Charvat</a>
+          </span>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Notice</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <script>
+      const user = "antonincharvat";
+      const domain = "gmail";
+      const dotCom = ".com";
+      const address = `${user}@${domain}${dotCom}`;
+      const email = document.getElementById("email");
+      const link = document.createElement("a");
+
+      link.href = `mailto:${address}`;
+      link.textContent = "Contact";
+      email.replaceChildren(link);
+    </script>
+    <script data-goatcounter="https://fibich.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+  </body>
+</html>

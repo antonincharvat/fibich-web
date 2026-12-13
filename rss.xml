@@ -6,7 +6,7 @@
     <atom:link href="https://fibich.app/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Development notes and release updates for Fibich, a native macOS music player for local libraries.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0100</lastBuildDate>
     <ttl>1440</ttl>
     <image>
       <url>https://fibich.app/assets/fibich_appMock.png</url>
@@ -14,6 +14,14 @@
       <link>https://fibich.app/blog/</link>
     </image>
 
+    <item>
+      <title>CDs are back. How do you play them on a Mac in 2027?</title>
+      <link>https://fibich.app/blog/how-to-rip-cds-to-flac-on-mac/</link>
+      <guid isPermaLink="true">https://fibich.app/blog/how-to-rip-cds-to-flac-on-mac/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0100</pubDate>
+      <dc:creator>Antonin Charvat</dc:creator>
+      <description>How to rip CDs to FLAC on a Mac with XLD, check the results, and organize your albums for offline listening in Fibich.</description>
+    </item>
     <item>
       <title>One Giant FLAC, Twelve Tracks: Why CUE Sheets Still Matter in 2026</title>
       <link>https://fibich.app/blog/one-giant-flac-twelve-tracks/</link>
